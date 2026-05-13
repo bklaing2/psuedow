@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+.psuedow {
+  box-shadow: var(--shadow), var(--reflection), var(--shading), var(--highlight);
+
+  --color: var(--color-neutral-400);
+  --angle: 0deg;
+  --distance: 0;
+
+  /* Shadow */
+  --shadow-offset: clamp(0px, calc(var(--distance) * var(--shadow-offset-multiplier)), 8px);
+  --shadow-offset-multiplier: 0.1px;
+
+  --shadow-blur: clamp(2px, calc(var(--distance) * var(--shadow-blur-multiplier)), 8px);
+  --shadow-blur-multiplier: 0.05px;
+
+  --shadow-spread: 1px;
+  /* clamp(0px, calc(1px - calc(var(--distance) * var(--shadow-spread-multiplier))), 3px); */
+  --shadow-spread-multiplier: 0.05px;
+
+  --shadow-offset-x: calc(cos(var(--angle)) * var(--shadow-offset));
+  --shadow-offset-y: calc(sin(var(--angle)) * var(--shadow-offset));
+
+  --shadow-color: black;
+  --shadow-opacity: clamp(0.5, calc(1 - calc(var(--distance) * var(--shadow-opacity-multiplier))), 0.9);
+  --shadow-opacity-multiplier: 0.005;
+  --_shadow-color: rgb(from var(--shadow-color) r g b / var(--shadow-opacity));
+
+  --shadow: var(--shadow-offset-x) var(--shadow-offset-y) var(--shadow-blur) var(--shadow-spread) var(--_shadow-color);
+
+  /* Reflection */
+  --reflection-offset: calc(-1 * clamp(0px, calc(var(--distance) * var(--reflection-offset-multiplier)), 4px));
+  --reflection-offset-multiplier: 0.1px;
+
+  --reflection-blur: clamp(4px, calc(var(--distance) * var(--reflection-blur-multiplier)), 10px);
+  --reflection-blur-multiplier: 0.05px;
+
+  --reflection-spread: 1px;
+  /* clamp(0px, calc(1px - calc(var(--distance) * var(--reflection-spread-multiplier))), 3px); */
+  --reflection-spread-multiplier: 0.05px;
+
+  --reflection-offset-x: calc(cos(var(--angle)) * var(--reflection-offset));
+  --reflection-offset-y: calc(sin(var(--angle)) * var(--reflection-offset));
+
+  --reflection-color: var(--color);
+  --reflection-opacity: clamp(0.4, calc(1 - calc(var(--distance) * var(--reflection-opacity-multiplier))), 0.6);
+  --reflection-opacity-multiplier: 0.01;
+  --_reflection-color: rgb(from var(--reflection-color) r g b / var(--reflection-opacity));
+
+  --reflection: var(--reflection-offset-x) var(--reflection-offset-y) var(--reflection-blur) var(--reflection-spread) var(--_reflection-color);
+
+  /* Shading */
+  --shading-offset: calc(-1 * clamp(0px, calc(var(--distance) * var(--shading-offset-multiplier)), 5px));
+  --shading-offset-multiplier: 0.1px;
+
+  --shading-blur: clamp(1px, calc(var(--distance) * var(--shading-blur-multiplier)), 6px);
+  --shading-blur-multiplier: 0.05px;
+
+  --shading-spread: 1px;
+  /* clamp(0px, calc(1px - calc(var(--distance) * var(--shading-spread-multiplier))), 3px); */
+  --shading-spread-multiplier: 0.05px;
+
+  --shading-offset-x: calc(cos(var(--angle)) * var(--shading-offset));
+  --shading-offset-y: calc(sin(var(--angle)) * var(--shading-offset));
+
+  --shading-color: black;
+  --shading-opacity: clamp(0.4, calc(1 - calc(var(--distance) * var(--shading-opacity-multiplier))), 0.8);
+  --shading-opacity-multiplier: 0.005;
+  --_shading-color: rgb(from var(--shading-color) r g b / var(--shading-opacity));
+
+  --shading: inset var(--shading-offset-x) var(--shading-offset-y) var(--shading-blur) var(--shading-spread) var(--_shading-color);
+
+  /* Highlight */
+  --highlight-offset: clamp(0px, calc(var(--distance) * var(--highlight-offset-multiplier)), 5px);
+  --highlight-offset-multiplier: 0.1px;
+
+  --highlight-blur: clamp(1px, calc(var(--distance) * var(--highlight-blur-multiplier)), 6px);
+  --highlight-blur-multiplier: 0.05px;
+
+  --highlight-spread: 1px;
+  /* clamp(0px, calc(1px - calc(var(--distance) * var(--highlight-spread-multiplier))), 3px); */
+  --highlight-spread-multiplier: 0.05px;
+
+  --highlight-offset-x: calc(cos(var(--angle)) * var(--highlight-offset));
+  --highlight-offset-y: calc(sin(var(--angle)) * var(--highlight-offset));
+
+  --highlight-color: white;
+  --highlight-opacity: clamp(0.4, calc(1 - calc(var(--distance) * var(--highlight-opacity-multiplier))), 0.9);
+  --highlight-opacity-multiplier: 0.005;
+  --_highlight-color: rgb(from var(--highlight-color) r g b / var(--highlight-opacity));
+
+  --highlight: inset var(--highlight-offset-x) var(--highlight-offset-y) var(--highlight-blur) var(--highlight-spread) var(--_highlight-color);
+}
